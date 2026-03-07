@@ -1,10 +1,13 @@
+require('dotenv').config();
+const dns = require('dns');
+dns.setDefaultResultOrder('ipv4first');
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
-const dotenv = require('dotenv');
 const path = require('path');
 
-dotenv.config();
+
+
 
 const app = express();
 
@@ -52,13 +55,14 @@ app.use((req, res) => {
 
 // Connect to MongoDB and start server
 const PORT = process.env.PORT || 5000;
-
+console.log("Mongo URI:", process.env.MONGODB_URI);
 mongoose.connect(process.env.MONGODB_URI)
   .then(() => {
     console.log('✅ MongoDB connected successfully');
     app.listen(PORT, () => {
       console.log(`🚀 Server running on http://localhost:${PORT}`);
       console.log(`📊 API Health: http://localhost:${PORT}/api/health`);
+      
     });
   })
   .catch((err) => {
