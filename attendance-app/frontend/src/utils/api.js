@@ -1,7 +1,7 @@
 import axios from 'axios';
 const API = import.meta.env.VITE_API_URL;
 
-axios.post(`${API}/api/auth/register`, formData);
+axios.post(`${API}/api/auth/register`, form);
 const api = axios.create({
   baseURL: '/api',
   headers: { 'Content-Type': 'application/json' },
